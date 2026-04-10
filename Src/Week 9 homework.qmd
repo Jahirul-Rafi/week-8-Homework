@@ -1,0 +1,39 @@
+---
+title: "Week 9 Homework"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+install.packages(c("tidyverse"))
+Data <- read.csv("Data/student_info (1).csv")
+View(Data)
+```
+
+You can add options to executable code like this
+
+```{r}
+data_interest <- Data |>
+  Muta(
+    research_interest_clean = case_when(
+      str_detect(research_interest, regex("micro", ignore_case = TRUE)) ~ "Microbiology",
+      str_detect(research_interest, regex("epi|public health", ignore_case = TRUE)) ~ "Public Health/Epidemiology",
+      str_detect(research_interest, regex("ecology|environment", ignore_case = TRUE)) ~ "Ecology",
+      str_detect(research_interest, regex("machine learning|data|bioinformatics", ignore_case = TRUE)) ~ "Data Science/Bioinformatics",
+      TRUE ~ "Other"
+    ),
+    
+    # convert to factor
+    research_interest_clean = factor(research_interest_clean)
+  )
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
